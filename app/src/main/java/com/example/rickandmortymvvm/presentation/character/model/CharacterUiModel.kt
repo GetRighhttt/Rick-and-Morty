@@ -14,5 +14,4 @@ data class CharacterUiModel(
     val species: String,
     val gender: String,
     val status: String,
-    val firstSeenDate: String,
 )

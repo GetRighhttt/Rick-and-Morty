@@ -19,7 +19,6 @@ fun Character.toUiModel(): CharacterUiModel =
         species = species.toLabel(),
         gender = gender.toLabel(),
         status = status.toLabel(),
-        firstSeenDate = created.substringBefore('T'),
     )
 
 fun CharacterGender.toDomain(): GenderFilter =

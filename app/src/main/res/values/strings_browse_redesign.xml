@@ -1,0 +1,14 @@
+<resources>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_saved">Saved</string>
+    <string name="filter_all">All</string>
+    <string name="clear_character_search">Clear search</string>
+    <string name="clear_search_and_filters">Clear search and filters</string>
+    <string name="loading_characters">Loading characters</string>
+    <string name="local_profile_name">Name on this device</string>
+    <string name="local_profile_hint">Optional name</string>
+    <string name="share_app">Share app</string>
+    <string name="share_app_message">Portal Explorer, a Rick and Morty character guide: %1$s</string>
+    <string name="no_link_handler">No app can open this link.</string>
+    <string name="character_row_metadata">%1$s · %2$s · %3$s</string>
+</resources>

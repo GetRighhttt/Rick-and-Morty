@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/destination_browse"
+        android:icon="@drawable/ic_compass_24"
+        android:title="@string/nav_browse" />
+    <item
+        android:id="@+id/destination_saved"
+        android:icon="@drawable/ic_bookmark_24"
+        android:title="@string/nav_saved" />
+</menu>

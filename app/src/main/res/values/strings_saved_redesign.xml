@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saved_screen_title">Saved</string>
+    <string name="saved_empty_help">Open a character in Browse and tap Save character to keep it here.</string>
+    <string name="saved_browse_characters">Browse characters</string>
+    <string name="saved_character_metadata">%1$s · %2$s · %3$s</string>
+    <string name="saved_remove">Remove</string>
+    <string name="saved_remove_character">Remove %1$s from Saved</string>
+    <string name="saved_clear_collection">Clear collection</string>
+    <string name="saved_loading">Loading saved characters</string>
+    <string name="saved_updating">Updating saved characters</string>
+</resources>

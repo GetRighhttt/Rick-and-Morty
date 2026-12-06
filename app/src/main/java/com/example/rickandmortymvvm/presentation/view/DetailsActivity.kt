@@ -1,10 +1,15 @@
 package com.example.rickandmortymvvm.presentation.view
 
 import android.os.Bundle
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.TooltipCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -13,16 +18,15 @@ import com.example.rickandmortymvvm.core.util.applySystemBarsPadding
 import com.example.rickandmortymvvm.core.util.setImage
 import com.example.rickandmortymvvm.databinding.ActivityDetailsBinding
 import com.example.rickandmortymvvm.presentation.character.model.CharacterSaveResult
+import com.example.rickandmortymvvm.presentation.character.model.CharacterSavedState
 import com.example.rickandmortymvvm.presentation.character.model.DetailsUiState
 import com.example.rickandmortymvvm.presentation.viewmodel.DetailsViewModel
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 /**
- * Renders profile UI state and forwards user actions; character data and save jobs belong to the
- * ViewModel.
+ * Lays out the character profile and forwards collection actions to the ViewModel.
  *
  * @author Stefan Bayne
  * @since 2023-05-05
@@ -44,57 +48,79 @@ class DetailsActivity : AppCompatActivity() {
         binding.root.applySystemBarsPadding(applyLeft = true, applyRight = true)
         binding.toolBarLayout.applySystemBarsPadding(applyTop = true)
         binding.detailsContent.applySystemBarsPadding(applyBottom = true)
+        ViewCompat.setAccessibilityHeading(binding.tvName, true)
+        adaptIdentityLayout()
         binding.topUserAppBar.setNavigationOnClickListener { finish() }
         binding.detailsRetry.setOnClickListener { viewModel.loadCharacter() }
-        binding.topUserAppBar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.add_character) {
-                MaterialAlertDialogBuilder(this)
-                    .setTitle(R.string.save_character_title)
-                    .setMessage(R.string.save_character_prompt)
-                    .setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.save) { _, _ -> viewModel.saveCharacter() }
-                    .show()
-                true
-            } else false
-        }
+        binding.detailsSave.setOnClickListener { viewModel.toggleSaved() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { viewModel.uiState.collect(::render) }
         }
     }
 
+    private fun adaptIdentityLayout() {
+        val config = resources.configuration
+        if (config.screenWidthDp >= 360 && config.fontScale < 1.5f) return
+
+        binding.detailsIdentity.orientation = LinearLayout.VERTICAL
+        binding.detailsIdentityCopy.updateLayoutParams<LinearLayout.LayoutParams> {
+            width = MATCH_PARENT
+            marginStart = 0
+            topMargin = resources.getDimensionPixelSize(R.dimen.details_identity_gap)
+            weight = 0f
+        }
+    }
+
     private fun render(state: DetailsUiState) = binding.apply {
-        pbLoading.isVisible = state.isLoading || state.isSaving
+        pbLoading.isVisible = state.isLoading
         detailsContent.isVisible = state.character != null
         detailsError.isVisible = state.loadFailed
-        topUserAppBar.menu.findItem(R.id.add_character).apply {
-            isVisible = state.character != null
-            isEnabled = !state.isSaving
+        detailsSave.apply {
+            isEnabled = !state.isSaving && state.savedState != CharacterSavedState.LOADING
+            isChecked = state.savedState == CharacterSavedState.SAVED
+            setText(
+                when {
+                    state.isSaving -> R.string.details_updating_saved
+                    state.savedState == CharacterSavedState.LOADING -> R.string.details_checking_saved
+                    state.savedState == CharacterSavedState.UNAVAILABLE -> R.string.details_retry_saved
+                    isChecked -> R.string.details_saved
+                    else -> R.string.details_save
+                }
+            )
+            val canRemove = isChecked && isEnabled
+            TooltipCompat.setTooltipText(this, if (canRemove) getString(R.string.details_remove) else null)
+            contentDescription = if (canRemove) getString(R.string.details_saved_action) else null
         }
         state.character?.let { character ->
             if (displayedImageUrl != character.imageUrl) {
-                ivImage.setImage(character.imageUrl, ivImage)
+                characterPortrait.setImage(character.imageUrl, characterPortrait)
                 displayedImageUrl = character.imageUrl
             }
-            ivImage.contentDescription =
-                getString(R.string.character_image_description, character.name)
             tvName.text = character.name
             tvSpecies.text = character.species
             tvGender.text = character.gender
             tvStatus.text = character.status
-            tvCreated.text = character.firstSeenDate
+            tvStatus.contentDescription =
+                getString(R.string.details_status_accessibility, character.status)
         }
-        state.saveResult?.let { result ->
-            Snackbar.make(
-                    root,
-                    when (result) {
-                        CharacterSaveResult.SAVED -> R.string.character_saved
-                        CharacterSaveResult.FAILED -> R.string.character_save_failed
-                    },
-                    Snackbar.LENGTH_LONG,
-                )
-                .show()
+        state.saveResult?.let {
+            showSaveResult(it, state.character?.name.orEmpty())
             viewModel.acknowledgeSaveResult()
         }
+    }
+
+    private fun showSaveResult(result: CharacterSaveResult, characterName: String) {
+        val message =
+            when (result) {
+                CharacterSaveResult.SAVED -> getString(R.string.character_saved)
+                CharacterSaveResult.REMOVED -> getString(R.string.character_removed, characterName)
+                CharacterSaveResult.FAILED -> getString(R.string.details_update_saved_failed)
+            }
+        val snackbar = Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
+        if (result == CharacterSaveResult.REMOVED) {
+            snackbar.setAction(R.string.undo) { viewModel.undoRemoval() }
+        }
+        snackbar.show()
     }
 
     override fun onDestroy() {

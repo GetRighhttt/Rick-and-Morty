@@ -41,4 +41,25 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:textStyle">bold</item>
     </style>
+    <style name="TextAppearance.RickAndMorty.ScreenTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.RickAndMorty.GenderFilter" parent="Widget.Material3.Chip.Filter">
+        <item name="android:saveEnabled">false</item>
+        <item name="android:textColor">@color/portal_filter_text</item>
+        <item name="checkedIconTint">@color/portal_primary</item>
+        <item name="chipBackgroundColor">@color/portal_filter_background</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+        <item name="chipMinTouchTargetSize">48dp</item>
+    </style>
+    <style name="ShapeAppearance.RickAndMorty.Thumbnail" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+    <style name="Widget.RickAndMorty.NavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/portal_primary_container</item>
+    </style>
 </resources>

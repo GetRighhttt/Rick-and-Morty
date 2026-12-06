@@ -3,9 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/delete_character"
-        android:icon="@android:drawable/ic_menu_delete"
-        android:title="@string/delete"
-        app:iconTint="@color/portal_on_surface"
-        app:showAsAction="always" />
+        android:id="@+id/clear_saved_collection"
+        android:title="@string/saved_clear_collection"
+        app:showAsAction="never" />
 </menu>

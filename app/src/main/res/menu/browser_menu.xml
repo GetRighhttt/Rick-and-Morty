@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item
-        android:id="@+id/open_collection"
-        android:icon="@drawable/baseline_list_24"
-        android:title="@string/saved_toolbar_title"
-        app:iconTint="@color/portal_on_surface"
-        app:showAsAction="always" />
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/edit_local_name" android:title="@string/local_profile_name" />
+    <item android:id="@+id/open_show_site" android:title="@string/rick_morty_page" />
+    <item android:id="@+id/open_youtube" android:title="@string/youtube" />
+    <item android:id="@+id/share_app" android:title="@string/share_app" />
 </menu>

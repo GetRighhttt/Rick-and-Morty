@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_title">Character details</string>
+    <string name="details_back">Navigate up</string>
+    <string name="details_species">Species</string>
+    <string name="details_gender">Gender</string>
+    <string name="details_status_accessibility">Status: %1$s</string>
+    <string name="details_save">Save character</string>
+    <string name="details_saved">Saved</string>
+    <string name="details_remove">Remove from Saved</string>
+    <string name="details_saved_action">Saved. Remove from Saved</string>
+    <string name="details_checking_saved">Checking Saved</string>
+    <string name="details_updating_saved">Updating Saved</string>
+    <string name="details_retry_saved">Retry checking Saved</string>
+    <string name="details_update_saved_failed">Could not update Saved. Try again.</string>
+</resources>

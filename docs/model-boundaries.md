@@ -12,7 +12,7 @@ need their own handling.
 | `CharacterDto`, `CharacterPageDto`, `PageInfoDto` | Data | Remote field names and pagination links |
 | `CharacterEntity` | Data | The saved-character table, columns, and primary key |
 | `Character`, `GenderFilter` | Domain | Character information and filter choices |
-| `CharacterUiModel` | Presentation | Display labels, image URL, name, and first-seen date |
+| `CharacterUiModel` | Presentation | Display labels, image URL, and name |
 | `CharacterFilters` | Presentation | Restorable browser inputs |
 | `DetailsUiState`, `SavedCharactersUiState` | Presentation | Content, progress, failures, and results awaiting acknowledgement |
 

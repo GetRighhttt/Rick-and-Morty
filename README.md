@@ -17,32 +17,31 @@ existing Views project.
 
 ## Screenshots
 
-| Welcome screen | Character browser | Character details |
-| --- | --- | --- |
-| <img src="docs/screenshots/login.png" width="280" alt="Welcome screen with a name field and Enter the portal button" /> | <img src="docs/screenshots/character-browser.png" width="280" alt="Dark character browser with visible gender filters and square portraits" /> | <img src="docs/screenshots/character-details.png" width="280" alt="Rick Sanchez profile with portrait, status, and first-seen date" /> |
+| Browse | Character details |
+| --- | --- |
+| <img src="docs/screenshots/character-browser.png" width="270" alt="Two-column portrait gallery with search, gender filters, and Browse and Saved tabs" /> | <img src="docs/screenshots/character-details.png" width="270" alt="Summer Smith profile with a portrait, status, Save character button, species, and gender" /> |
 
-| Saved characters | Light theme | Larger text (150%) |
-| --- | --- | --- |
-| <img src="docs/screenshots/saved-characters.png" width="280" alt="Saved character collection with swipe-to-remove guidance" /> | <img src="docs/screenshots/character-browser-light.png" width="280" alt="Character browser in the light theme" /> | <img src="docs/screenshots/character-browser-large-text.png" width="280" alt="Single-column character browser with enlarged text and the Female filter selected" /> |
+| Saved | Browse at 150% text size |
+| --- | --- |
+| <img src="docs/screenshots/saved-characters.png" width="270" alt="Saved characters in compact portrait rows with a Remove button on each row" /> | <img src="docs/screenshots/character-browser-large-text.png" width="270" alt="Browse at 150% system text size with a single column of thumbnail rows" /> |
 
 ## Features
 
 - Browse characters with paginated network loading.
-- Search by character name.
-- Filter results with visible All characters, Male, and Female chips.
-- Open saved characters directly from the browser toolbar.
-- Adapt the card grid to wider screens and use one column for larger system text.
+- Launch directly to Browse and search by name as you type.
+- Filter results with All, Female, and Male chips.
+- Switch between Browse and Saved using the bottom navigation.
+- Adapt the portrait grid to wider screens and use thumbnail rows for larger system text.
 - Wrap character names and descriptions as their content grows.
 - Display initial loading, empty, refresh-error, append-loading, and append-error states.
 - Retry failed initial and incremental loads.
 - View character details.
-- Save characters locally with Room.
-- View saved characters and remove one with swipe-to-delete and undo.
-- Delete all saved characters after confirmation.
-- Store and display a local profile name with `SharedPreferences`.
-- Open Rick and Morty web and YouTube pages or share the app through Android intents.
-- Render consistently edge to edge across the intro, login, list, details, drawer, and
-  saved-character screens.
+- Save and remove characters from their profiles with a button that reflects Room membership.
+- Remove a character from Saved with the Remove button or a swipe. Both actions offer Undo.
+- Clear the collection from the Saved overflow menu after confirmation.
+- Set an optional collection name through the Browse overflow menu.
+- Open the show site and YouTube or share the project from the Browse overflow menu.
+- Render Browse, Details, and Saved edge to edge.
 
 ## Architecture
 
@@ -85,7 +84,7 @@ app/src/main/java/com/example/rickandmortymvvm/
 
 `CharacterDto` describes JSON, `CharacterEntity` describes storage, and `Character` contains the
 domain values. The ViewModels map domain values to `CharacterUiModel` before publishing them to
-screens. Display labels and the first-seen date are formatted in the UI mapper.
+screens. The UI mapper formats display labels.
 
 Screens navigate with a character ID. The repository looks in Room, then a bounded process cache,
 then the API. Saved profiles can open offline, and a recently displayed character can open without
@@ -125,6 +124,7 @@ PagingDataAdapter.submitData()
 
 The paging implementation follows these rules:
 
+- The ViewModel waits briefly for more input before starting a non-empty name search.
 - `flatMapLatest` cancels the previous paging stream when the search query or gender filter changes.
 - `cachedIn(viewModelScope)` is applied after switching paging streams.
 - The Activity has one PagingData collector instead of separate observers for each filter.
@@ -148,10 +148,8 @@ Every Activity calls `enableEdgeToEdge()` and then applies insets to the view th
 area:
 
 - App-bar containers receive the status-bar and display-cutout top inset.
-- RecyclerViews and detail content receive the navigation-bar bottom inset.
-- Full-screen intro and login layouts receive all system-bar edges.
-- The login screen also responds to IME insets so the keyboard does not cover its content.
-- The navigation drawer handles its own safe-area padding.
+- Bottom navigation and detail content receive the navigation-bar inset.
+- Browse hides bottom navigation while the keyboard is visible and pads the results above it.
 
 The shared inset helper records the original XML padding before adding system insets. That prevents
 padding from accumulating when Android redispatches insets after rotation, keyboard changes, or
@@ -219,7 +217,7 @@ To build and test together:
 Before using this project in a production app:
 
 - Use a `RemoteMediator` and a database-backed source of truth if paged content must work offline.
-- Replace the local profile-name screen with real authentication if identity is required.
+- Add authentication if the app needs account identity. The collection name is local display text.
 - Add explicit Room migrations when changing the saved-character schema. Destructive fallback is
   disabled.
 - Disable BODY-level HTTP logging in release builds.

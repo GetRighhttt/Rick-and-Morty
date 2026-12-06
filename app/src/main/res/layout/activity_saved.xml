@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/portal_background"
     tools:context=".presentation.view.SavedActivity">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -11,7 +12,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@color/portal_background"
-        android:elevation="0dp"
         app:elevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -21,112 +21,101 @@
             android:id="@+id/top_user_app_bar"
             style="@style/Widget.RickAndMorty.Toolbar"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
             app:menu="@menu/saved_menu"
-            app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="@string/saved_toolbar_title" />
+            app:titleTextAppearance="@style/TextAppearance.RickAndMorty.ScreenTitle"
+            app:title="@string/saved_screen_title" />
 
     </com.google.android.material.appbar.AppBarLayout>
-
-    <LinearLayout
-        android:id="@+id/saved_header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="14dp"
-        android:paddingEnd="20dp"
-        android:paddingStart="20dp"
-        android:paddingTop="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout">
-
-        <com.google.android.material.textview.MaterialTextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/saved_section_title"
-            android:textColor="@color/portal_on_surface"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.textview.MaterialTextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/saved_gesture_hint"
-            android:textColor="@color/portal_on_surface_variant"
-            android:textSize="15sp" />
-
-    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_saved_characters"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingBottom="20dp"
-        android:paddingEnd="10dp"
-        android:paddingStart="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:paddingBottom="12dp"
+        android:paddingEnd="16dp"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        app:layout_constraintBottom_toTopOf="@id/navigation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/saved_header"
-        tools:listitem="@layout/rm_list_item" />
+        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout"
+        app:layout_constraintWidth_max="680dp"
+        tools:listitem="@layout/saved_character_item" />
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/saved_empty_state"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layout_margin="36dp"
-        android:orientation="vertical"
-        android:padding="24dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/navigation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/saved_header"
-        tools:visibility="visible">
+        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout"
+        app:layout_constraintWidth_max="420dp">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/saved_empty_title"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="@string/saved_empty_title"
-            android:textColor="@color/portal_on_surface"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/saved_empty_message"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:layout_marginTop="8dp"
-            android:text="@string/saved_empty_message"
-            android:textColor="@color/portal_on_surface_variant"
-            android:textSize="15sp" />
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/saved_empty_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:text="@string/saved_empty_title"
+                android:textColor="@color/portal_on_surface"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/saved_retry"
-            style="@style/Widget.RickAndMorty.PrimaryButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/retry"
-            android:visibility="gone" />
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/saved_empty_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/saved_empty_help"
+                android:textColor="@color/portal_on_surface_variant"
+                android:textSize="15sp" />
 
-    </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saved_empty_action"
+                style="@style/Widget.RickAndMorty.PrimaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/saved_browse_characters" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
     <ProgressBar
         android:id="@+id/pb_saved"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/saved_loading"
         android:indeterminateTint="@color/portal_primary"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/navigation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/saved_header" />
+        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout" />
+
+    <include
+        android:id="@+id/navigation"
+        layout="@layout/portal_navigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

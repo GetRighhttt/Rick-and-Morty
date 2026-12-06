@@ -1,0 +1,3 @@
+<resources>
+    <dimen name="profile_dialog_horizontal_padding">24dp</dimen>
+</resources>

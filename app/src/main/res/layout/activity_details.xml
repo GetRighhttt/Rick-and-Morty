@@ -21,10 +21,12 @@
             android:id="@+id/top_user_app_bar"
             style="@style/Widget.RickAndMorty.Toolbar"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
-            app:menu="@menu/detail_menu"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            app:navigationContentDescription="@string/details_back"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="@string/character_profile" />
+            app:titleTextAppearance="@style/TextAppearance.RickAndMorty.ScreenTitle"
+            app:title="@string/details_title" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -33,94 +35,26 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:fillViewport="true"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout">
+        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout"
+        app:layout_constraintWidth_max="560dp"
+        tools:visibility="visible">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp"
+            android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingStart="16dp">
+            android:paddingTop="8dp"
+            android:paddingBottom="24dp">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/portal_outline"
-                app:strokeWidth="1dp">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/iv_Image"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:background="@color/portal_surface_variant"
-                        android:contentDescription="@string/character_image"
-                        android:scaleType="centerCrop"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintDimensionRatio="1:1"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:src="@drawable/rick_and_morty" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/tv_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:textColor="@color/portal_on_surface"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                tools:text="Rick Sanchez" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/tv_species"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/portal_on_surface_variant"
-                    android:textSize="16sp"
-                    tools:text="Human" />
-
-                <View
-                    android:layout_width="4dp"
-                    android:layout_height="4dp"
-                    android:background="@color/portal_primary"
-                    android:layout_marginHorizontal="10dp" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/tv_gender"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/portal_on_surface_variant"
-                    android:textSize="16sp"
-                    tools:text="Male" />
-
-            </LinearLayout>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
                 app:cardBackgroundColor="@color/portal_surface"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="0dp"
@@ -128,73 +62,153 @@
                 app:strokeWidth="1dp">
 
                 <LinearLayout
+                    android:id="@+id/details_identity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:layout_width="wrap_content"
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="108dp"
+                        android:layout_height="108dp"
+                        app:cardBackgroundColor="@color/portal_surface_variant"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/character_portrait"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            tools:src="@drawable/rick_and_morty" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:id="@+id/details_identity_copy"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/identity"
-                        android:textColor="@color/portal_on_surface"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:layout_marginStart="@dimen/details_identity_gap"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tv_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/portal_on_surface"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            tools:text="Rick Sanchez" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tv_status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:textColor="@color/portal_on_surface_variant"
+                            android:textSize="14sp"
+                            tools:text="Alive" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/details_save"
+                            style="@style/Widget.RickAndMorty.PrimaryButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:checkable="true"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minHeight="48dp"
+                            android:minWidth="48dp"
+                            android:text="@string/details_save"
+                            android:textColor="@color/details_save_text"
+                            app:backgroundTint="@color/details_save_background"
+                            app:cornerRadius="12dp"
+                            app:toggleCheckedStateOnClick="false" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/portal_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/portal_outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:orientation="vertical">
+                        android:orientation="horizontal"
+                        android:padding="14dp">
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical">
+                            android:layout_weight="1"
+                            android:text="@string/details_species"
+                            android:textColor="@color/portal_on_surface_variant"
+                            android:textSize="14sp" />
 
-                            <com.google.android.material.textview.MaterialTextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/current_status"
-                                android:textColor="@color/portal_on_surface_variant"
-                                android:textSize="13sp" />
-
-                            <com.google.android.material.textview.MaterialTextView
-                                android:id="@+id/tv_status"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:textColor="@color/portal_on_surface"
-                                android:textSize="18sp"
-                                android:textStyle="bold"
-                                tools:text="Alive" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tv_species"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
-                            android:orientation="vertical">
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:textColor="@color/portal_on_surface"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Human" />
 
-                            <com.google.android.material.textview.MaterialTextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/first_seen"
-                                android:textColor="@color/portal_on_surface_variant"
-                                android:textSize="13sp" />
+                    </LinearLayout>
 
-                            <com.google.android.material.textview.MaterialTextView
-                                android:id="@+id/tv_created"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:textColor="@color/portal_on_surface"
-                                android:textSize="18sp"
-                                android:textStyle="bold"
-                                tools:text="2017-11-04" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/portal_outline"
+                        android:importantForAccessibility="no" />
 
-                        </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/details_gender"
+                            android:textColor="@color/portal_on_surface_variant"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tv_gender"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:textColor="@color/portal_on_surface"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Male" />
 
                     </LinearLayout>
 
@@ -210,21 +224,24 @@
         android:id="@+id/details_error"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:layout_margin="32dp"
+        android:gravity="center"
         android:orientation="vertical"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tool_bar_layout">
+
         <com.google.android.material.textview.MaterialTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
             android:gravity="center"
             android:text="@string/character_load_failed"
             android:textColor="@color/portal_on_surface"
             android:textSize="18sp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/details_retry"
             style="@style/Widget.RickAndMorty.PrimaryButton"
@@ -232,6 +249,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/retry" />
+
     </LinearLayout>
 
     <ProgressBar
@@ -242,6 +260,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tool_bar_layout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

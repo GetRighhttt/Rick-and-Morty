@@ -19,26 +19,25 @@
         android:theme="@style/Theme.RickAndMortyMVVM"
         tools:targetApi="33">
         <activity
-            android:name=".presentation.view.LoginActivity"
-            android:exported="false" />
-        <activity
             android:name=".presentation.view.SavedActivity"
             android:exported="false" />
-        <activity
-            android:name=".presentation.view.IntroActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
         <activity
             android:name=".presentation.view.DetailsActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.view.RickAndMortyActivity"
-            android:exported="true" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity-alias
+            android:name=".presentation.view.IntroActivity"
+            android:exported="true"
+            android:targetActivity=".presentation.view.RickAndMortyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
     <queries>
