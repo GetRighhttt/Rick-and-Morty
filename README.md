@@ -1,5 +1,7 @@
 # Rick and Morty Android MVVM
 
+![Three collection cards float before a green portal](docs/readme-header.jpg)
+
 An Android learning project for browsing, searching, filtering, and saving characters from the [Rick
 and Morty API](https://rickandmortyapi.com/).
 
